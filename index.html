@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qihang | 启航站 - Professional Career Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        
+        :root {
+            --brand: #00BAAD;
+            --brand-glow: rgba(0, 186, 173, 0.5);
+            --bg-deep: #030303;
+            --glass-white: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: #E2E8F0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 弥散光效背景 */
+        .aura-glow {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(0, 186, 173, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 10% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 玻璃拟态基础样式 */
+        .glass-base {
+            background: var(--glass-white);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .glass-base:hover {
+            border-color: rgba(0, 186, 173, 0.4);
+            background: rgba(255, 255, 255, 0.06);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 核心导航切换按钮 */
+        .switch-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 4px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .switch-tab {
+            padding: 8px 20px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #64748B;
+            transition: all 0.3s;
+        }
+
+        .switch-tab.active {
+            background: var(--brand);
+            color: #000;
+            box-shadow: 0 0 25px var(--brand-glow);
+        }
+
+        /* 动画提示弹窗 */
+        #toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--brand);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-weight: 800;
+            font-size: 14px;
+            z-index: 999;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* 帖子内容分段展示 */
+        .post-content p {
+            margin-bottom: 1rem;
+            color: #94A3B8;
+            line-height: 1.8;
+        }
+
+        /* 文字流光特效 */
+        .text-glow {
+            color: var(--brand);
+            text-shadow: 0 0 15px var(--brand-glow);
+        }
+
+        .hidden { display: none; opacity: 0; }
+        .fade-in { animation: fadeIn 0.5s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="aura-glow"></div>
+    <div id="toast">已同步至 HarmonyOS 微内核安全服务器</div>
+
+    <nav class="fixed top-0 w-full z-50 px-8 py-6 border-b border-white/5 backdrop-blur-2xl">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-10">
+                <div class="flex items-center space-x-3 cursor-pointer group" onclick="showFeedback('回到首页')">
+                    <div class="w-10 h-10 rounded-xl overflow-hidden glass-base p-1 group-hover:scale-110 transition-transform">
+                        <img src="项目logo.png" alt="Logo" class="w-full h-full object-contain">
+                    </div>
+                    <span class="text-2xl font-black tracking-tighter uppercase italic">Qihang<span class="text-[#00BAAD]">.</span></span>
+                </div>
+                
+                <div class="switch-container flex">
+                    <button onclick="changeView('user')" id="btn-user" class="switch-tab active uppercase">Student View</button>
+                    <button onclick="changeView('admin')" id="btn-admin" class="switch-tab uppercase">Admin Center</button>
+                </div>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <button onclick="showFeedback('搜索功能已激活')" class="text-sm font-bold text-gray-400 hover:text-white transition-colors">Search 搜索</button>
+                <button onclick="showFeedback('账号体系准备就绪')" class="px-6 py-2.5 glass-base rounded-full text-xs font-black uppercase tracking-widest text-[#00BAAD]">Register 注册</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="userSection" class="pt-36 pb-20 px-8 max-w-7xl mx-auto space-y-16 fade-in">
+        
+        <div class="max-w-4xl">
+            <div class="flex items-center space-x-3 mb-6">
+                <span class="px-3 py-1 rounded-full bg-[#00BAAD]/10 text-[#00BAAD] text-[10px] font-black uppercase tracking-widest border border-[#00BAAD]/20">Kernel V2.0 Secured</span>
+                <span class="text-gray-600 text-[10px] font-bold uppercase tracking-widest">基于鸿蒙微内核设计</span>
+            </div>
+            <h1 class="text-7xl font-extrabold tracking-tighter leading-[0.9] mb-8">
+                Break the <span class="text-glow italic">Information Cocoon.</span><br>
+                消除信息茧房。
+            </h1>
+            <p class="text-xl text-gray-500 max-w-2xl leading-relaxed">
+                针对应届生升学与就业中的焦虑，启航站通过实名学长资源，打造了一个安全、真实、透明的经验传承平台。
+            </p>
+        </div>
+
+        <div class="grid grid-cols-12 gap-10">
+            <div class="col-span-12 lg:col-span-8 space-y-8">
+                
+                <div class="glass-base p-10 rounded-[32px] cursor-pointer group" onclick="showFeedback('正在打开详情页...')">
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#00BAAD] to-blue-500"></div>
+                            <div>
+                                <h4 class="font-black text-sm uppercase">Zhang Senior</h4>
+                                <p class="text-[10px] text-gray-500 font-bold tracking-widest">视觉传达专业 · 头部科技企业内推人</p>
+                            </div>
+                        </div>
+                        <div class="px-3 py-1 rounded-lg border border-green-500/20 bg-green-500/10 text-green-400 text-[10px] font-black uppercase tracking-widest">Verified 校友认证</div>
+                    </div>
+                    
+                    <h3 class="text-3xl font-bold mb-4 group-hover:text-[#00BAAD] transition-colors leading-tight">
+                        27届设计研一避坑指南：如何通过 AI 创作工作流建立求职护城河？
+                    </h3>
+                    
+                    <div class="post-content text-gray-400 text-sm mb-8">
+                        <p>在我们小组的实地调查中，发现很多同学对就业和升学的信息了解不足，处于深度焦虑状态。作为一个在头部科技企业实习半年的学长，我建议...</p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-8 border-t border-white/5">
+                        <div class="flex items-center space-x-6">
+                            <button onclick="event.stopPropagation(); showFeedback('赞同成功 +1')" class="flex items-center space-x-2 text-[#00BAAD] text-xs font-black">
+                                <span class="text-lg">▲</span><span>1,420 AGREE</span>
+                            </button>
+                            <button class="text-gray-500 text-xs font-bold hover:text-white">89 COMMENTS</button>
+                            <button class="text-gray-500 text-xs font-bold hover:text-white">SHARE 分享</button>
+                        </div>
+                        <div class="flex space-x-2">
+                             <span class="w-2 h-2 rounded-full bg-[#00BAAD] animate-pulse"></span>
+                             <span class="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Trending Now</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-base p-10 rounded-[32px] cursor-pointer group" onclick="showFeedback('查看岗位详情')">
+                    <div class="flex justify-between items-start mb-6">
+                        <h3 class="text-3xl font-bold text-glow italic tracking-tighter">HIRING: AI Creative Intern</h3>
+                        <span class="px-4 py-2 glass-base rounded-xl text-xs font-black text-[#00BAAD]">NEW 内推</span>
+                    </div>
+                    <p class="text-gray-400 mb-8 font-medium">Future Tech · 创新型团队氛围 · 高额补贴 · WLB 氛围</p>
+                    <div class="flex space-x-3 mb-8 text-[10px] font-black uppercase tracking-widest">
+                        <span class="px-3 py-1 bg-white/5 rounded-md border border-white/10">Remote 可远程</span>
+                        <span class="px-3 py-1 bg-white/5 rounded-md border border-white/10">HarmonyOS Tech</span>
+                    </div>
+                    <button class="w-full py-5 bg-white text-black font-black uppercase tracking-widest rounded-2xl hover:bg-[#00BAAD] hover:text-white transition-all shadow-xl shadow-white/5">Apply Now 立即申请</button>
+                </div>
+
+            </div>
+
+            <aside class="col-span-12 lg:col-span-4 space-y-8">
+                <div class="glass-base p-8 rounded-[32px]">
+                    <h4 class="text-xs font-black uppercase tracking-[0.2em] mb-8 text-gray-500 italic">User Profile 账户体系</h4>
+                    <div class="flex items-center space-x-4 mb-8">
+                        <div class="w-14 h-14 rounded-2xl bg-[#00BAAD] flex items-center justify-center font-black text-black text-xl">27</div>
+                        <div>
+                            <p class="text-lg font-bold">张同学 (Intern)</p>
+                            <p class="text-xs text-gray-500">已获得 124 次赞同</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <button onclick="showFeedback('已进入发帖系统')" class="w-full py-4 glass-base border-white/10 rounded-2xl text-xs font-black uppercase hover:border-[#00BAAD]/50">Create Post 发帖交流</button>
+                        <button onclick="showFeedback('打开我的关注')" class="w-full py-4 glass-base border-white/10 rounded-2xl text-xs font-black uppercase hover:border-[#00BAAD]/50">Follow List 我的关注</button>
+                    </div>
+                </div>
+
+                <div class="glass-base p-8 rounded-[32px] border-[#00BAAD]/20 bg-[#00BAAD]/5 overflow-hidden relative">
+                    <div class="relative z-10">
+                        <h4 class="text-xs font-black uppercase tracking-widest mb-4">Verification 安全中心</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-6">注册人员必须通过本校数据库比对，发布工作贴需二次验证工牌信息。</p>
+                        <div class="flex items-center text-[#00BAAD] text-xs font-black">
+                            <span class="w-3 h-3 bg-[#00BAAD] rounded-full mr-2 animate-ping"></span>
+                            身份：待校准 Identity Pending
+                        </div>
+                    </div>
+                    <div class="absolute -right-4 -bottom-4 text-8xl opacity-10 font-black italic">SEC</div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <main id="adminSection" class="pt-36 pb-20 px-8 max-w-7xl mx-auto hidden fade-in">
+        <header class="flex justify-between items-end mb-16">
+            <div>
+                <h1 class="text-5xl font-extrabold tracking-tighter italic uppercase">Admin<span class="text-[#00BAAD]">Control.</span></h1>
+                <p class="text-gray-500 mt-4 uppercase text-[10px] font-black tracking-widest">基于微内核设计，多端统一视觉语言</p>
+            </div>
+            <div class="flex space-x-4">
+                <button onclick="showFeedback('刷新核心数据')" class="px-6 py-3 glass-base rounded-xl text-xs font-black uppercase tracking-widest">Data数据显示</button>
+                <button onclick="showFeedback('处理异常反馈')" class="px-6 py-3 glass-base rounded-xl text-xs font-black uppercase tracking-widest">Feedback反馈</button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-4 gap-6 mb-12">
+            <div class="glass-base p-8 rounded-3xl">
+                <p class="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-2">Audit Post 待审帖子</p>
+                <p class="text-4xl font-black italic">42</p>
+            </div>
+            <div class="glass-base p-8 rounded-3xl border-[#00BAAD]/30">
+                <p class="text-[10px] text-[#00BAAD] font-black uppercase tracking-widest mb-2">Verified Rate 实名率</p>
+                <p class="text-4xl font-black italic">98.2%</p>
+            </div>
+            <div class="glass-base p-8 rounded-3xl">
+                <p class="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-2">Memory 内存占用</p>
+                <p class="text-4xl font-black italic">0.4%</p>
+            </div>
+            <div class="glass-base p-8 rounded-3xl">
+                <p class="text-[10px] text-gray-500 font-black uppercase tracking-widest mb-2">Security 安全防御</p>
+                <p class="text-4xl font-black italic text-green-400">ACTIVE</p>
+            </div>
+        </div>
+
+        <div class="glass-base rounded-[32px] overflow-hidden">
+            <div class="px-10 py-8 border-b border-white/5 flex justify-between items-center bg-white/5">
+                <h3 class="text-lg font-black uppercase italic tracking-widest text-[#00BAAD]">Post Audit Queue 审核队列</h3>
+                <span class="text-[10px] font-bold text-gray-500">最后更新: JUST NOW</span>
+            </div>
+            <table class="w-full text-left">
+                <thead class="text-[10px] font-black text-gray-600 uppercase tracking-widest">
+                    <tr>
+                        <th class="px-10 py-6">Title 标题</th>
+                        <th class="px-10 py-6">Publisher 发布者</th>
+                        <th class="px-10 py-6">Security 核验</th>
+                        <th class="px-10 py-6 text-right">Action 操作</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm font-bold">
+                    <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                        <td class="px-10 py-8">应届生如何通过作品集展现产品能力潜质...</td>
+                        <td class="px-10 py-8 text-gray-400">研一学弟 (已读)</td>
+                        <td class="px-10 py-8"><span class="px-3 py-1 bg-[#00BAAD]/10 text-[#00BAAD] rounded-md text-[10px] uppercase">Wait Verify</span></td>
+                        <td class="px-10 py-8 text-right">
+                            <button onclick="showFeedback('帖子已进入二次验证流程')" class="text-xs font-black uppercase text-[#00BAAD] hover:underline">Process 审核</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="py-20 text-center border-t border-white/5 mt-20">
+        <p class="text-[10px] font-black uppercase tracking-[0.5em] text-gray-700">
+            Qihang Station © 2026. Powered by HarmonyOS Micro-kernel Tech.
+        </p>
+    </footer>
+
+    <script>
+        function changeView(view) {
+            const user = document.getElementById('userSection');
+            const admin = document.getElementById('adminSection');
+            const btnU = document.getElementById('btn-user');
+            const btnA = document.getElementById('btn-admin');
+
+            if (view === 'user') {
+                user.classList.remove('hidden');
+                admin.classList.add('hidden');
+                btnU.classList.add('active');
+                btnA.classList.remove('active');
+            } else {
+                admin.classList.remove('hidden');
+                user.classList.add('hidden');
+                btnA.classList.add('active');
+                btnU.classList.remove('active');
+            }
+            showFeedback('切换视角已生效 View Changed');
+        }
+
+        function showFeedback(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 2500);
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            const aura = document.querySelector('.aura-glow');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            aura.style.background = `
+                radial-gradient(circle at ${80 - (x/10)}% ${20 + (y/10)}%, rgba(0, 186, 173, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at ${10 + (x/10)}% ${80 - (y/10)}%, rgba(59, 130, 246, 0.08) 0%, transparent 40%)
+            `;
+        });
+    </script>
+</body>
+</html>
